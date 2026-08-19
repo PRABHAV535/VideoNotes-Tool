@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  videonotes:
+    build: .
+    ports:
+      - "8500:8500"
+    volumes:
+      - ./data:/app/backend/data
+      - ./jobs:/app/backend/jobs
+      - ./.env:/app/.env
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - WHISPER_MODEL=${WHISPER_MODEL:-base}
+    restart: unless-stopped
